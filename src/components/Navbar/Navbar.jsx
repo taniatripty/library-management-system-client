@@ -108,12 +108,12 @@ const Navbar = () => {
                   "#e63946",
                   "#390099",
                 ],
-                trabsition: { duration: 20, repeat: Infinity },
+                trabsition: { duration: 15, repeat: Infinity },
               }}
             >
-              {" "}
-              management{" "}
-            </motion.spam>{" "}
+             
+              management
+            </motion.spam>
             System
           </div>
           <img className="w-20 rounded-4xl lg:hidden" src={logo} alt="" />
