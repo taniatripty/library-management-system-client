@@ -42,7 +42,7 @@ const BookDetails = () => {
   };
   return (
     <div className="flex justify-center items-center mt-4 mb-3">
-      <div className="animated-border-card bg-base-100 lg:w-96 shadow-sm">
+      <div className="animated-border-card text-gray-700 bg-base-100 lg:w-96 shadow-sm">
         <figure>
           <img src={data.photo} alt="Shoes" />
         </figure>

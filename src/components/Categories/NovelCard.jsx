@@ -8,7 +8,7 @@ const NovelCard = ({single}) => {
     console.log(`New rating for "${rating}":`, newRating);
   };
     return (
-       <div className="card bg-base-100 w-96 shadow-sm">
+       <div className="card text-gray-700 bg-base-100 w-96 shadow-sm">
       <figure className="bg-base-300">
         <img className="size-36 mt-4 mb-3 rounded-md" src={photo} alt={name} />
       </figure>
