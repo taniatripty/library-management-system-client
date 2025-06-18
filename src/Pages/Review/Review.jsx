@@ -65,7 +65,7 @@ const Review = () => {
         `}
       </style>
 
-      <h3 className="text-center text-3xl font-bold mb-6"> What our <motion.span animate={{color:['#ffb703','#c1121f','#003049','#582f0e','#ffb703'],transition:{duration:6,repeat:Infinity}}}>clients</motion.span>  say</h3>
+      <h3 className="text-center text-gray-700 text-3xl font-bold mb-6"> What our <motion.span animate={{color:['#ffb703','#c1121f','#003049','#582f0e','#ffb703'],transition:{duration:6,repeat:Infinity}}}>clients</motion.span>  say</h3>
 
       <div className="relative w-full">
         <div className="ticker-ease space-x-6">
