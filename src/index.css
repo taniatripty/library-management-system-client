@@ -1,6 +1,7 @@
 @import "tailwindcss";
-@plugin "daisyui";
-
+@plugin "daisyui" {
+  themes: light --default, dark --prefersdark, cupcake;
+}
 @tailwind utilities;
 
 @import '@fortawesome/fontawesome-free/css/all.min.css';
