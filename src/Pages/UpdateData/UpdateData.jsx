@@ -35,7 +35,7 @@ const UpdateData = () => {
   };
   return (
     <div>
-      <div className="flex items-center justify-center w-11/12 mx-auto">
+      <div className="flex text-gray-700 items-center justify-center w-11/12 mx-auto">
         <form onSubmit={handleupdate}>
           <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-96  border p-4">
             <label className="label">Name</label>

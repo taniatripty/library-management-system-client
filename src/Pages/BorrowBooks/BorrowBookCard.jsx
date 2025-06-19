@@ -30,7 +30,7 @@ const BorrowBookCard = ({ book, onReturn }) => {
 
   return (
     <div>
-      <div className="card bg-base-100 lg:h-[400px] w-96 shadow-sm">
+      <div className="cardn text-gray-700 bg-base-100 lg:h-[400px] w-96 shadow-sm">
         <figure>
           <img src={book.photo} alt={book.bookName} />
         </figure>
