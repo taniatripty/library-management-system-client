@@ -14,7 +14,7 @@ const Footer = () => {
     
   </nav>
   <nav>
-    <h6 className="footer-title">AllBooks</h6>
+    <h6 className="footer-title">Services</h6>
     <a className="link link-hover">AddBooks</a>
     <a className="link link-hover">Borrowbooks</a>
     <a className="link link-hover">UpdateBooks</a>

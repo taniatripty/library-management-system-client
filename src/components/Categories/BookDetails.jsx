@@ -18,27 +18,7 @@ const BookDetails = () => {
     const formdata = new FormData(form);
     const borrowdata = Object.fromEntries(formdata.entries());
     console.log(borrowdata);
-    // axios
-    //   .post(
-    //     "https://library-management-system-server-blush.vercel.app/borrowbooks",
-    //     borrowdata
-    //   )
-    //   .then((res) => {
-    //     console.log(res.data);
-    //     if (res.data.insertedId) {
-    //       e.target.reset("");
-    //       Swal.fire({
-    //         position: "top-end",
-    //         icon: "success",
-    //         title: "book is added",
-    //         showConfirmButton: false,
-    //         timer: 1500,
-    //       });
-    //     }
-    //   })
-    //   .catch((error) => {
-    //     console.log(error);
-    //   });
+    
     axios
   .post(
     "https://library-management-system-server-blush.vercel.app/borrowbooks",
