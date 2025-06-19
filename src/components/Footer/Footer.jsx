@@ -1,22 +1,24 @@
 import React from 'react';
+import logo from '../../assets/Library Book Store Logo Design.png'
 
 const Footer = () => {
     return (
         <div>
            <footer className="footer sm:footer-horizontal bg-base-300 text-base-content p-10">
   <nav>
-    <h6 className="footer-title">Services</h6>
-    <a className="link link-hover">Branding</a>
-    <a className="link link-hover">Design</a>
-    <a className="link link-hover">Marketing</a>
-    <a className="link link-hover">Advertisement</a>
+    <div className='flex gap-5'>
+      <img className='w-20 rounded-4xl' src={logo} alt="" />
+    <h6 className="footer-title top-5">Library book management </h6>
+    </div>
+    <a className="link link-hover">Welcome to our Library Book Store,<br /> where knowledge meets curiosity. </a>
+    
   </nav>
   <nav>
-    <h6 className="footer-title">Company</h6>
-    <a className="link link-hover">About us</a>
-    <a className="link link-hover">Contact</a>
-    <a className="link link-hover">Jobs</a>
-    <a className="link link-hover">Press kit</a>
+    <h6 className="footer-title">AllBooks</h6>
+    <a className="link link-hover">AddBooks</a>
+    <a className="link link-hover">Borrowbooks</a>
+    <a className="link link-hover">UpdateBooks</a>
+    
   </nav>
   <nav>
     <h6 className="footer-title">Social</h6>

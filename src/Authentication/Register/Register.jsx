@@ -4,7 +4,7 @@ import { Link, useLocation, useNavigate } from "react-router";
 import Swal from "sweetalert2";
 import register from "../../assets/lotties/register.json";
 import { Authcontex } from "../../Pages/Contex/Authcontex";
-import { Helmet } from 'react-helmet';
+
 
 const Register = () => {
   const [errormeassage, seterrormeassage] = useState("");
@@ -80,9 +80,7 @@ const Register = () => {
   return (
     <div>
       <div className="hero bg-base-200 min-h-screen">
-        <Helmet>
-          <title>Library Management System || Register page</title>
-        </Helmet>
+        
         <div className="hero-content flex-col lg:flex-row-reverse">
           <div className="shadow-2xl">
             <Lottie

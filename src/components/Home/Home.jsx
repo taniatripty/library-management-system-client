@@ -5,7 +5,7 @@ import Review from '../../Pages/Review/Review';
 import Count from '../../Pages/CountUp/Count';
 import TopRatingBooks from '../../Pages/TopRatingBooks/TopRatingBooks';
 import { useLoaderData } from 'react-router';
-import { Helmet } from 'react-helmet';
+
 
 
 
@@ -17,9 +17,7 @@ const Home = () => {
     
     return (
         <div>
-            <Helmet>
-                <title>Library Management System || Home page</title>
-            </Helmet>
+          
             <Bannar></Bannar>
             <Categories></Categories>
             <TopRatingBooks data={data}></TopRatingBooks>

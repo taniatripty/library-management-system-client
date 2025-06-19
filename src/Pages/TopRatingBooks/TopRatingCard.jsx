@@ -2,15 +2,15 @@ import React from 'react';
 import ReactStars from 'react-stars';
 
 const TopRatingCard = ({toprate}) => {
-     const {_id, photo, name, category, rating, author, quantity } = toprate;
+     const {_id, photo,description, name, category, rating, author, quantity } = toprate;
 
   const ratingChanged = (newRating) => {
     console.log(`New rating for "${rating}":`, newRating);
   };
     return (
-        <div>
-            <p className='text-gray-700 text-3xl font-bold text-center mt-5 mb-5'>Our Top rating Books</p>
-            <div className="card text-gray-700 bg-base-100 w-96 mb-3 shadow-sm">
+        <div className='w-11/12 mx-auto'>
+           
+            <div className="card text-gray-700 bg-base-100 lg:h-96 w-96 mb-3 shadow-sm">
       <figure className="bg-base-300">
         <img className="size-36 mt-4 mb-3 rounded-md" src={photo} alt={name} />
       </figure>
@@ -26,7 +26,7 @@ const TopRatingCard = ({toprate}) => {
         </p>
 
         <p>Quantity: {quantity}</p>
-
+          <p>{description}</p>
         <ReactStars
           count={5}
           onChange={ratingChanged}

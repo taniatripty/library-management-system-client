@@ -4,7 +4,6 @@ import { Link, useLocation, useNavigate } from "react-router";
 import loginanimation from "../../assets/lotties/login.json";
 import { Authcontex } from "../../Pages/Contex/Authcontex";
 import Swal from "sweetalert2";
-import { Helmet } from 'react-helmet';
 
 const Login = () => {
   const { login ,Googlelogin} = use(Authcontex);
@@ -53,9 +52,7 @@ const Login = () => {
   return (
     <div>
       <div className="hero bg-base-200 min-h-screen">
-       <Helmet>
-        <title> Library Management System || Login Page</title>
-       </Helmet>
+      
         <div className="hero-content flex-col lg:flex-row-reverse">
           <div className="text-center lg:text-left shadow-2xl">
             <Lottie
