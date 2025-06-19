@@ -11,7 +11,7 @@ const BooksCard = ({books}) => {
         <div>
             <div className="card text-gray-700 bg-base-100 lg:h-[500px] w-96 shadow-sm">
   <figure>
-    <img 
+    <img  className='mt-2'
       src={photo}
       alt="Shoes" />
   </figure>
