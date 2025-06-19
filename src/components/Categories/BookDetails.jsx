@@ -18,27 +18,77 @@ const BookDetails = () => {
     const formdata = new FormData(form);
     const borrowdata = Object.fromEntries(formdata.entries());
     console.log(borrowdata);
+    // axios
+    //   .post(
+    //     "https://library-management-system-server-blush.vercel.app/borrowbooks",
+    //     borrowdata
+    //   )
+    //   .then((res) => {
+    //     console.log(res.data);
+    //     if (res.data.insertedId) {
+    //       e.target.reset("");
+    //       Swal.fire({
+    //         position: "top-end",
+    //         icon: "success",
+    //         title: "book is added",
+    //         showConfirmButton: false,
+    //         timer: 1500,
+    //       });
+    //     }
+    //   })
+    //   .catch((error) => {
+    //     console.log(error);
+    //   });
     axios
-      .post(
-        "https://library-management-system-server-blush.vercel.app/borrowbooks",
-        borrowdata
-      )
-      .then((res) => {
-        console.log(res.data);
-        if (res.data.insertedId) {
-          e.target.reset("");
-          Swal.fire({
-            position: "top-end",
-            icon: "success",
-            title: "book is added",
-            showConfirmButton: false,
-            timer: 1500,
-          });
-        }
-      })
-      .catch((error) => {
-        console.log(error);
+  .post(
+    "https://library-management-system-server-blush.vercel.app/borrowbooks",
+    borrowdata
+  )
+  .then((res) => {
+    console.log(res.data);
+    if (res.data.insertedId) {
+      e.target.reset("");
+      Swal.fire({
+        position: "top-end",
+        icon: "success",
+        title: "Book has been borrowed successfully!",
+        showConfirmButton: false,
+        timer: 1500,
       });
+    }
+  })
+  .catch((error) => {
+    console.log(error);
+
+    const message = error?.response?.data?.message;
+
+    if (message === "You already borrowed this book") {
+      Swal.fire({
+        icon: "warning",
+        title: "Already Borrowed",
+        text: "You have already borrowed this book.",
+      });
+    } else if (message === "Book out of stock") {
+      Swal.fire({
+        icon: "error",
+        title: "Out of Stock",
+        text: "This book is currently not available.",
+      });
+    } else if (message === "Book not found") {
+      Swal.fire({
+        icon: "error",
+        title: "Error",
+        text: "Book does not exist in the system.",
+      });
+    } else {
+      Swal.fire({
+        icon: "error",
+        title: "Something went wrong",
+        text: "Please try again later.",
+      });
+    }
+  });
+
   };
   return (
     <div className="flex justify-center items-center mt-4 mb-3">
