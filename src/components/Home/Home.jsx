@@ -3,10 +3,12 @@ import Bannar from '../Bannar/Bannar';
 import Categories from '../Categories/Categories';
 import Review from '../../Pages/Review/Review';
 import Count from '../../Pages/CountUp/Count';
+import TopRatingBooks from '../../Pages/TopRatingBooks/TopRatingBooks';
+import { useLoaderData } from 'react-router';
 
 
 const Home = () => {
-   
+  const data =useLoaderData() 
 
     
    
@@ -15,6 +17,7 @@ const Home = () => {
         <div>
             <Bannar></Bannar>
             <Categories></Categories>
+            <TopRatingBooks data={data}></TopRatingBooks>
             <Review></Review>
             <Count></Count>
         

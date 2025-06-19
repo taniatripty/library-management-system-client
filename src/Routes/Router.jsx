@@ -25,6 +25,7 @@ export const router = createBrowserRouter([
       {
         index: true,
         Component: Home,
+        loader:()=>fetch('https://library-management-system-server-blush.vercel.app/allbooks')
       },
       {
         path: "/categoriesbooks",
@@ -58,6 +59,7 @@ export const router = createBrowserRouter([
             "https://library-management-system-server-blush.vercel.app/allbooks"
           ),
       },
+      
       {
         path: "/scifi",
         Component: SciFi,
