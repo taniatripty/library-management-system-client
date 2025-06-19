@@ -8,7 +8,7 @@ const Footer = () => {
   <nav>
     <div className='flex gap-5'>
       <img className='w-20 rounded-4xl' src={logo} alt="" />
-    <h6 className="footer-title top-11">Library book management </h6>
+    <h6 className="footer-title relative top-10">Library book management </h6>
     </div>
     <a className="link link-hover">Welcome to our Library Book Store,<br /> where knowledge meets curiosity. </a>
     
