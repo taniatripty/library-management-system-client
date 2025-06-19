@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useLoaderData } from "react-router";
 import BooksCard from "./BooksCard";
 import Table from "./Table";
-
+import { Helmet } from 'react-helmet';
 const AllBooks = () => {
   const data = useLoaderData();
   const [viewType, setViewType] = useState("card");
@@ -29,6 +29,9 @@ const AllBooks = () => {
 
   return (
     <div className="w-11/12 mx-auto">
+      <Helmet>
+        <title>Library Management System || AllBooks page</title>
+      </Helmet>
       <div className="flex justify-center items-center mt-3 mb-4">
         <select
           onChange={handleViewChange}
