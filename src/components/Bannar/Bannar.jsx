@@ -5,37 +5,47 @@ import image1 from "../../assets/library2.png";
 import image3 from "../../assets/library3.jpg";
 
 const Bannar = () => {
+  const slides = [
+    {
+      img: image1,
+      text: "A smart and efficient system to organize, manage, and track books and library users. Streamline borrowing, returns, and inventory with ease."
+    },
+    {
+      img: image2,
+      text: "Dive into captivating worlds with History, Thriller, Sci-Fi, and Drama. From echoes of the past to futuristic adventures — there's a story for every curious mind."
+    },
+    {
+      img: image3,
+      text: "Explore, borrow, and manage books effortlessly with our real-time library system. Research or read for leisure — everything is just a click away."
+    }
+  ];
+
   return (
-    <div className="w-11/12 mx-auto lg:h-96">
-      <Carousel autoPlay infiniteLoop showThumbs={false} showStatus={false}>
-        <div>
-          <img className="lg:h-96" src={image1} alt="Slide 2" />
-          <p className="legend text-xs lg:text-sm">
-            A smart and efficient system to organize, manage, and track books
-            and library users. Streamline borrowing, returns, and inventory with
-            ease.
-          </p>
-        </div>
-        <div>
-          <img className="lg:h-96  " src={image2} alt="Slide 2" />
-          <p className="legend text-xs lg:text-sm">
-            Dive into captivating worlds with our collection of History,
-            Thriller, Sci-Fi, and Drama books. From the echoes of the past to
-            pulse-pounding mysteries, futuristic adventures, and emotionally
-            rich narratives — there's a story for every curious mind. Explore
-            genres that challenge, inspire, and entertain.
-          </p>
-        </div>
-        <div>
-          <img className="lg:h-96  " src={image3} alt="Slide 2" />
-          <p className="legend text-xs lg:text-sm">
-            Our book library system offers a seamless way to explore, borrow,
-            and manage books with ease. With real-time availability and a
-            user-friendly interface, it enhances the reading experience for
-            students and readers alike. Whether you're researching or reading
-            for leisure, everything you need is just a click away.
-          </p>
-        </div>
+    <div className="w-full max-w-7xl mx-auto rounded-xl overflow-hidden shadow-lg">
+      <Carousel
+        autoPlay
+        infiniteLoop
+        showThumbs={false}
+        showStatus={false}
+        interval={4000}
+        transitionTime={800}
+      >
+        {slides.map((slide, index) => (
+          <div key={index} className="relative h-64 sm:h-80 md:h-96 lg:h-[28rem]">
+            {/* Image */}
+            <img
+              src={slide.img}
+              alt={`Slide ${index + 1}`}
+              className="w-full h-full object-cover"
+            />
+            {/* Gradient Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
+            {/* Text */}
+            <div className="absolute bottom-8 left-6 right-6 sm:left-10 sm:right-10 lg:left-16 lg:right-16 text-white text-base sm:text-lg leading-relaxed font-semibold">
+              {slide.text}
+            </div>
+          </div>
+        ))}
       </Carousel>
     </div>
   );

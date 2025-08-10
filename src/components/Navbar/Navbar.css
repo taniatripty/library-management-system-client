@@ -1,4 +1,19 @@
-.dark{
-    background-color: black;
-    color: white;
+.fixed-navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 9999;
+ 
+  backdrop-filter: blur(12px); /* Glass effect */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
+
+/* Dark theme variant */
+body.dark .fixed-navbar {
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  padding-top: 70px;
+}
+
+

@@ -5,3 +5,16 @@
 @tailwind utilities;
 
 @import '@fortawesome/fontawesome-free/css/all.min.css';
+
+/* Light theme */
+html.light {
+  background-color: #f7f7ff;
+  color: #111827;
+}
+
+/* Dark theme */
+html.dark {
+  background-color: #1F2937;
+  color: #E5E7EB;
+}
+

@@ -8,9 +8,12 @@ import logo from "../../assets/Library Book Store Logo Design.png";
 
 import { motion } from "motion/react";
 import { useTheme } from "../../hooks/Usetheme";
+import useUserRole from "../../hooks/useUserRole";
 const Navbar = () => {
   const { changeTheme, mode } = useTheme();
   const { user, logOut } = use(Authcontex);
+  const{role}=useUserRole();
+  console.log(user)
   const handleLogout = () => {
     logOut()
       .then(() => {
@@ -36,7 +39,26 @@ const Navbar = () => {
           Home
         </NavLink>
       </li>
-
+      <li>
+        <NavLink
+          to="/contact"
+          className={({ isActive }) =>
+            isActive ? "underline text-indigo-500" : ""
+          }
+        >
+         Contact Us
+        </NavLink>
+      </li>
+       <li>
+        <NavLink
+          to="/about"
+          className={({ isActive }) =>
+            isActive ? "underline text-indigo-500" : ""
+          }
+        >
+         About Us
+        </NavLink>
+      </li>
       <li>
         <NavLink
           to="/allbooks"
@@ -47,6 +69,9 @@ const Navbar = () => {
           All Books
         </NavLink>
       </li>
+   {
+    user && <>
+     
       <li>
         <NavLink
           to="/addbooks"
@@ -59,6 +84,16 @@ const Navbar = () => {
       </li>
       <li>
         <NavLink
+          to="/mybooks"
+          className={({ isActive }) =>
+            isActive ? "underline text-indigo-500" : ""
+          }
+        >
+          My Posted Books
+        </NavLink>
+      </li>
+      <li>
+        <NavLink
           to="/borrowbooks"
           className={({ isActive }) =>
             isActive ? "underline text-indigo-500" : ""
@@ -67,11 +102,32 @@ const Navbar = () => {
           Borrowed Books
         </NavLink>
       </li>
+
+      {
+        user && role=='admin' && <>
+        <li>
+        <NavLink
+          to="/dashboard"
+          className={({ isActive }) =>
+            isActive ? "underline text-indigo-500" : ""
+          }
+        >
+          DashBoard
+        </NavLink>
+      </li>
+        
+        </>
+      }
+    
+    </>
+   }
+
+     
     </>
   );
   return (
     <div>
-      <div className="navbar  shadow-sm">
+      <div className="navbar bg-gray-600  fixed-navbar ">
         <div className="navbar-start">
           <div className="dropdown">
             <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -119,7 +175,7 @@ const Navbar = () => {
             </motion.spam>
             System
           </div>
-          <img className="w-20 rounded-4xl lg:hidden" src={logo} alt="" />
+          <img className="w-12 rounded-4xl lg:hidden" src={logo} alt="" />
         </div>
         <div className="navbar-center hidden lg:flex">
           <ul className="menu menu-horizontal px-1">{links}</ul>

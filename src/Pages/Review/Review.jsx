@@ -48,7 +48,7 @@ const Review = () => {
   const duplicatedReviews = Array(2).fill(reviews).flat(); 
 
   return (
-    <div className="w-11/12 mx-auto overflow-hidden bg-gray-100 py-10">
+    <div className="w-11/12 mx-auto overflow-hidden  py-10">
       <style>
         {`
           @keyframes tickerEase {
@@ -72,7 +72,7 @@ const Review = () => {
           {duplicatedReviews.map((review, idx) => (
             <div
               key={idx}
-              className="min-w-[300px] max-w-[300px] bg-white shadow-md rounded-md border px-4 py-3 flex flex-col items-center"
+              className="min-w-[300px] max-w-[300px] bg-white shadow-md rounded-md px-4 py-3 flex flex-col items-center"
             >
               <img
                 src={review.img}
@@ -90,3 +90,4 @@ const Review = () => {
 };
 
 export default Review;
+

@@ -8,8 +8,8 @@ const BooksCard = ({books}) => {
     console.log(`New rating for "${rating}":`, newRating);
   };
     return (
-        <div>
-            <div className="card text-gray-700 bg-base-100 lg:h-[500px] lg:w-96 shadow-sm">
+        <div className=''>
+            <div className="card  pt-16 text-gray-700 bg-base-100 lg:h-[500px] lg:w-96 shadow-sm">
   <figure>
     <img  className='mt-2'
       src={photo}

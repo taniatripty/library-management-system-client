@@ -7,12 +7,21 @@ import Drama from "../components/Categories/Drama";
 import History from "../components/Categories/History";
 import Novel from "../components/Categories/Novel";
 import SciFi from "../components/Categories/SciFi";
+import Contact from "../components/Contact/Contact";
 import Errorpage from "../components/Error/Errorpage";
 import Home from "../components/Home/Home";
 import Root from "../components/Root/Root";
+import AboutUs from "../Pages/AboutUs/AboutUs";
 import AddBooks from "../Pages/AddBooks/AddBooks";
 import AllBooks from "../Pages/AllBooks/AllBooks";
 import BorrowBooks from "../Pages/BorrowBooks/BorrowBooks";
+import AdminRoute from "../Pages/Dashboard/AdminRoute/AdminRoute";
+import Allbooks from "../Pages/Dashboard/AllBooks/AllBooks";
+import AllUser from "../Pages/Dashboard/AllUser/AllUser";
+import Dashboard from "../Pages/Dashboard/Dashboard";
+import MyProfile from "../Pages/Dashboard/MyProfile/MyProfile";
+import Dashboardhome from "../Pages/DashboardHome/Dashboardhome";
+import MyPostedBook from "../Pages/MyPostedBook/MyPostedBook";
 import PrivateRoute from "../Pages/PrivateRoute/PrivateRoute";
 import UpdateData from "../Pages/UpdateData/UpdateData";
 
@@ -25,7 +34,10 @@ export const router = createBrowserRouter([
       {
         index: true,
         Component: Home,
-        loader:()=>fetch('https://library-management-system-server-blush.vercel.app/allbooks')
+        loader: () =>
+          fetch(
+            "https://library-management-system-server-blush.vercel.app/allbooks"
+          ),
       },
       {
         path: "/categoriesbooks",
@@ -59,7 +71,7 @@ export const router = createBrowserRouter([
             "https://library-management-system-server-blush.vercel.app/allbooks"
           ),
       },
-      
+
       {
         path: "/scifi",
         Component: SciFi,
@@ -67,6 +79,14 @@ export const router = createBrowserRouter([
           fetch(
             "https://library-management-system-server-blush.vercel.app/allbooks"
           ),
+      },
+      {
+        path: "/contact",
+        Component: Contact,
+      },
+      {
+        path: "/about",
+        Component: AboutUs,
       },
       {
         path: "/details/:id",
@@ -78,11 +98,7 @@ export const router = createBrowserRouter([
       },
       {
         path: "/allbooks",
-        element: (
-          <PrivateRoute>
-            <AllBooks></AllBooks>
-          </PrivateRoute>
-        ),
+        element: <AllBooks></AllBooks>,
         loader: () =>
           fetch(
             "https://library-management-system-server-blush.vercel.app/allbooks"
@@ -123,6 +139,49 @@ export const router = createBrowserRouter([
           <PrivateRoute>
             <AddBooks></AddBooks>
           </PrivateRoute>
+        ),
+      },
+      {
+        path: "/mybooks",
+        element: (
+          <PrivateRoute>
+            <MyPostedBook></MyPostedBook>
+          </PrivateRoute>
+        ),
+      },
+    ],
+  },
+  {
+    path: "dashboard",
+    element: (
+      <PrivateRoute>
+        <Dashboard></Dashboard>
+      </PrivateRoute>
+    ),
+    children: [
+      { index: true, Component: Dashboardhome },
+      {
+        path: "profile",
+        element: (
+          <AdminRoute>
+            <MyProfile></MyProfile>
+          </AdminRoute>
+        ),
+      },
+      {
+        path: "alluser",
+        element: (
+          <AdminRoute>
+            <AllUser></AllUser>
+          </AdminRoute>
+        ),
+      },
+      {
+        path: "allbooks",
+        element: (
+          <AdminRoute>
+            <Allbooks></Allbooks>
+          </AdminRoute>
         ),
       },
     ],

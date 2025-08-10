@@ -1,14 +1,14 @@
 import Lottie from "lottie-react";
 import { use } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
+import Swal from "sweetalert2";
 import loginanimation from "../../assets/lotties/login.json";
 import { Authcontex } from "../../Pages/Contex/Authcontex";
-import Swal from "sweetalert2";
 
 const Login = () => {
-  const { login ,Googlelogin} = use(Authcontex);
-  const navigate=useNavigate();
-  const location=useLocation();
+  const { login, Googlelogin } = use(Authcontex);
+  const navigate = useNavigate();
+  const location = useLocation();
   const handlelogin = (e) => {
     e.preventDefault();
     const form = e.target;
@@ -25,34 +25,60 @@ const Login = () => {
           showConfirmButton: false,
           timer: 1500,
         });
-        navigate(`${location.state? location.state:'/'}`)
+        navigate(`${location.state ? location.state : "/"}`);
       })
       .catch((error) => {
         console.log(error);
       });
   };
 
-  const googlelogin=()=>{
-     Googlelogin()
-        .then(result=>{
-            console.log(result.user)
-             Swal.fire({
-      position: "top-end",
-      icon: "success",
-      title: "register successfull",
-      showConfirmButton: false,
-      timer: 1500
-    });
-   navigate(`${location.state?location.state:'/'}`)
-    
-        }).catch(error=>{
-            console.log(error)
-        })
-  }
+  const googlelogin = () => {
+    Googlelogin()
+      .then(async (result) => {
+        const loggedUser = result.user;
+        console.log(loggedUser);
+
+        const userData = {
+          name: loggedUser.displayName,
+          email: loggedUser.email,
+          photo: loggedUser.photoURL,
+        };
+
+        try {
+          // Send user data to backend to create or update user
+          const res = await fetch(
+            "https://library-management-system-server-blush.vercel.app/users",
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(userData),
+            }
+          );
+          const data = await res.json();
+          console.log("User synced with DB:", data);
+        } catch (error) {
+          console.error("Error syncing user:", error);
+        }
+
+        Swal.fire({
+          position: "top-end",
+          icon: "success",
+          title: "Login successful",
+          showConfirmButton: false,
+          timer: 1500,
+        });
+        navigate(`${location.state ? location.state : "/"}`);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+
   return (
-    <div>
-      <div className="hero bg-base-200 min-h-screen">
-      
+    <div className="pt-20">
+      <div className="hero text-gray-700 bg-base-200 min-h-screen">
         <div className="hero-content flex-col lg:flex-row-reverse">
           <div className="text-center lg:text-left shadow-2xl">
             <Lottie
@@ -61,7 +87,7 @@ const Login = () => {
               loop={true}
             ></Lottie>
           </div>
-          <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
+          <div className="card text-gray-700 bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
             <div className="card-body">
               <form onSubmit={handlelogin}>
                 <h2 className="text-2xl font-bold text-center">Login Now</h2>
@@ -82,7 +108,10 @@ const Login = () => {
 
                 <button className="btn w-full btn-neutral mt-4">Login</button>
               </form>
-              <button onClick={googlelogin} className="btn bg-white text-black border-[#e5e5e5]">
+              <button
+                onClick={googlelogin}
+                className="btn bg-white text-black border-[#e5e5e5]"
+              >
                 <svg
                   aria-label="Google logo"
                   width="16"
