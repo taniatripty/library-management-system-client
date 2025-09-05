@@ -53,7 +53,7 @@ const AllUser = () => {
       <h2 className="text-2xl font-bold mb-5">All Users</h2>
       <table className="table w-full border">
         <thead>
-          <tr>
+          <tr className="text-gray-500">
             <th className="border px-3 py-1">Name</th>
             <th className="border px-3 py-1">Email</th>
             <th className="border px-3 py-1">Role</th>

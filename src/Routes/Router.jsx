@@ -24,6 +24,8 @@ import Dashboardhome from "../Pages/DashboardHome/Dashboardhome";
 import MyPostedBook from "../Pages/MyPostedBook/MyPostedBook";
 import PrivateRoute from "../Pages/PrivateRoute/PrivateRoute";
 import UpdateData from "../Pages/UpdateData/UpdateData";
+import BorrowStatistics from "../Pages/DashboardHome/BorrowStatistics/BorrowStatistics";
+import LibraryDashboardStats from "../Pages/DashboardHome/LibraryDashboardStats/LibraryDashboardStats";
 
 export const router = createBrowserRouter([
   {
@@ -104,6 +106,7 @@ export const router = createBrowserRouter([
         path: "/register",
         Component: Register,
       },
+     
       {
         path: "/login",
         Component: Login,
@@ -143,6 +146,7 @@ export const router = createBrowserRouter([
           </AdminRoute>
         ),
       },
+      
       {
         path: "alluser",
         element: (
@@ -151,6 +155,16 @@ export const router = createBrowserRouter([
           </AdminRoute>
         ),
       },
+      {
+        path:'borrow',
+        element:
+          <BorrowStatistics></BorrowStatistics>
+      },
+      {
+        path:'statistics',
+        element:<LibraryDashboardStats></LibraryDashboardStats>
+      },
+      
       {
         path: "allbooks",
         element: (

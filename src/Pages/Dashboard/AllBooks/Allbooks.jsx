@@ -1,3 +1,5 @@
+
+
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import Swal from "sweetalert2";
@@ -6,11 +8,21 @@ const Allbooks = () => {
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Fetch all books from backend
-  const fetchBooks = async () => {
+  // Pagination states
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const booksPerPage = 5; // can adjust per page
+
+  // Fetch books from backend with pagination
+  const fetchBooks = async (page = 1) => {
     try {
-      const res = await axios.get("http://localhost:3000/allbooks");
-      setBooks(res.data);
+      setLoading(true);
+      const res = await axios.get(
+        `http://localhost:3000/allbook?page=${page}&limit=${booksPerPage}`
+      );
+      setBooks(res.data.books);
+      setTotalPages(res.data.totalPages);
+      setCurrentPage(res.data.currentPage);
     } catch (error) {
       console.error("Error fetching books:", error);
       Swal.fire("Error", "Failed to load books", "error");
@@ -20,8 +32,8 @@ const Allbooks = () => {
   };
 
   useEffect(() => {
-    fetchBooks();
-  }, []);
+    fetchBooks(currentPage);
+  }, [currentPage]);
 
   // Handle delete book
   const handleDelete = async (bookId) => {
@@ -37,8 +49,8 @@ const Allbooks = () => {
     if (result.isConfirmed) {
       try {
         await axios.delete(`http://localhost:3000/allbooks/${bookId}`);
-        setBooks(books.filter((book) => book._id !== bookId));
         Swal.fire("Deleted!", "Book has been deleted.", "success");
+        fetchBooks(currentPage); // refresh current page
       } catch (error) {
         console.error("Error deleting book:", error);
         Swal.fire("Error", "Failed to delete the book", "error");
@@ -46,21 +58,23 @@ const Allbooks = () => {
     }
   };
 
-  if (loading) {
-    return <p>Loading books...</p>;
-  }
+  if (loading) return <p className="text-center mt-6">Loading books...</p>;
 
-  if (books.length === 0) {
-    return <p>No books found.</p>;
-  }
+  if (books.length === 0) return <p className="text-center mt-6">No books found.</p>;
+
+  // Pagination handlers
+  const goToPage = (page) => {
+    if (page < 1 || page > totalPages) return;
+    setCurrentPage(page);
+  };
 
   return (
     <div className="w-11/12 mx-auto p-4">
       <h2 className="text-2xl font-bold mb-4">All Books</h2>
       <div className="overflow-x-auto">
-        <table className="table table-zebra w-full">
+        <table className="table overflow-hidden w-full">
           <thead>
-            <tr>
+            <tr className="text-gray-500">
               <th>Cover</th>
               <th>Title</th>
               <th>Category</th>
@@ -75,13 +89,13 @@ const Allbooks = () => {
                 <td>
                   <img
                     src={book.photo}
-                    alt={book.bookName}
+                    alt={book.name}
                     className="w-20 h-20 object-cover rounded"
                   />
                 </td>
-                <td>{book.bookName}</td>
+                <td>{book.name}</td>
                 <td>{book.category}</td>
-                <td>{book.description.slice(0, 60)}...</td>
+                <td>{book.description?.slice(0, 60)}...</td>
                 <td>{book.author || "Unknown"}</td>
                 <td>
                   <button
@@ -97,9 +111,39 @@ const Allbooks = () => {
           </tbody>
         </table>
       </div>
+
+      {/* Pagination Controls */}
+      <div className="flex justify-center mt-4 space-x-2">
+        <button
+          onClick={() => goToPage(currentPage - 1)}
+          disabled={currentPage === 1}
+          className="btn btn-sm"
+        >
+          Prev
+        </button>
+
+        {[...Array(totalPages).keys()].map((num) => (
+          <button
+            key={num + 1}
+            onClick={() => goToPage(num + 1)}
+            className={`btn btn-sm ${
+              currentPage === num + 1 ? "btn-primary" : "btn-ghost"
+            }`}
+          >
+            {num + 1}
+          </button>
+        ))}
+
+        <button
+          onClick={() => goToPage(currentPage + 1)}
+          disabled={currentPage === totalPages}
+          className="btn btn-sm"
+        >
+          Next
+        </button>
+      </div>
     </div>
   );
 };
 
 export default Allbooks;
-
