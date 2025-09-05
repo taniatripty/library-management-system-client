@@ -5,7 +5,7 @@ import logo from '../../assets/Library Book Store Logo Design.png';
 
 const Footer = () => {
   return (
-    <footer className="footer pt-16 sm:footer-horizontal bg-gray-500 text-base-content p-10">
+    <footer className="footer pt-16 sm:footer-horizontal bg-slate-700 text-white p-10">
       <nav>
         <div className="flex gap-5">
           <img className="w-20 rounded-4xl" src={logo} alt="Library Logo" />

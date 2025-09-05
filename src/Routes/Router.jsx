@@ -34,51 +34,33 @@ export const router = createBrowserRouter([
       {
         index: true,
         Component: Home,
-        loader: () =>
-          fetch(
-            "https://library-management-system-server-blush.vercel.app/allbooks"
-          ),
+        loader: () => fetch("http://localhost:3000/allbooks"),
       },
       {
         path: "/categoriesbooks",
         Component: Categoriesbooks,
-        loader: () =>
-          fetch(
-            `https://library-management-system-server-blush.vercel.app/allbooks`
-          ),
+        loader: () => fetch(`http://localhost:3000/allbooks`),
       },
       {
         path: "/drama",
         Component: Drama,
-        loader: () =>
-          fetch(
-            "https://library-management-system-server-blush.vercel.app/allbooks"
-          ),
+        loader: () => fetch("http://localhost:3000/allbooks"),
       },
       {
         path: "/history",
         Component: History,
-        loader: () =>
-          fetch(
-            "https://library-management-system-server-blush.vercel.app/allbooks"
-          ),
+        loader: () => fetch("http://localhost:3000/allbooks"),
       },
       {
         path: "/novel",
         Component: Novel,
-        loader: () =>
-          fetch(
-            "https://library-management-system-server-blush.vercel.app/allbooks"
-          ),
+        loader: () => fetch("http://localhost:3000/allbooks"),
       },
 
       {
         path: "/scifi",
         Component: SciFi,
-        loader: () =>
-          fetch(
-            "https://library-management-system-server-blush.vercel.app/allbooks"
-          ),
+        loader: () => fetch("http://localhost:3000/allbooks"),
       },
       {
         path: "/contact",
@@ -92,17 +74,12 @@ export const router = createBrowserRouter([
         path: "/details/:id",
         Component: BookDetails,
         loader: ({ params }) =>
-          fetch(
-            `https://library-management-system-server-blush.vercel.app/allbooks/${params.id}`
-          ),
+          fetch(`http://localhost:3000/allbooks/${params.id}`),
       },
       {
         path: "/allbooks",
         element: <AllBooks></AllBooks>,
-        loader: () =>
-          fetch(
-            "https://library-management-system-server-blush.vercel.app/allbooks"
-          ),
+        loader: () => fetch("http://localhost:3000/allbooks"),
       },
       {
         path: "/updatedata/:id",
@@ -112,9 +89,7 @@ export const router = createBrowserRouter([
           </PrivateRoute>
         ),
         loader: ({ params }) =>
-          fetch(
-            `https://library-management-system-server-blush.vercel.app/allbooks/${params.id}`
-          ),
+          fetch(`http://localhost:3000/allbooks/${params.id}`),
       },
       {
         path: "/borrowbooks",

@@ -16,9 +16,7 @@ const MyPostedBook = () => {
 
     setLoading(true);
     axios
-      .get(
-        `https://library-management-system-server-blush.vercel.app/allbooks?email=${user.email}`
-      )
+      .get(`http://localhost:3000/allbooks?email=${user.email}`)
       .then((res) => {
         setBooks(res.data);
       })
@@ -41,9 +39,7 @@ const MyPostedBook = () => {
     }).then((result) => {
       if (result.isConfirmed) {
         axios
-          .delete(
-            `https://library-management-system-server-blush.vercel.app/allbooks/${id}`
-          )
+          .delete(`http://localhost:3000/allbooks/${id}`)
           .then(() => {
             setBooks((prev) => prev.filter((book) => book._id !== id));
             Swal.fire("Deleted!", "Your book has been deleted.", "success");

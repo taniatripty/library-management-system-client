@@ -56,12 +56,12 @@ const AllBooks = () => {
           ))}
         </div>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="table">
+        <div className="overflow-x-auto text-gray-500">
+          <table className="table ">
             <thead>
-              <tr>
+              <tr className="text-gray-600">
                 <th></th>
-                <th>Book cover image</th>
+                <th >Book cover image</th>
                 <th>Title</th>
                 <th>Author</th>
                 <th>Category</th>

@@ -21,7 +21,7 @@ const Bannar = () => {
   ];
 
   return (
-    <div className="w-full max-w-7xl mx-auto rounded-xl overflow-hidden shadow-lg">
+    <div className="w-full max-w-7xl mx-auto pt-16 rounded-xl overflow-hidden shadow-lg">
       <Carousel
         autoPlay
         infiniteLoop

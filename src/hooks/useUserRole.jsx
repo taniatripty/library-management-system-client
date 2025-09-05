@@ -19,7 +19,7 @@ const useUserRole = () => {
       try {
         const encodedEmail = encodeURIComponent(user.email);
         const res = await fetch(
-          `https://library-management-system-server-blush.vercel.app/users/${encodedEmail}/role`
+          `http://localhost:3000/users/${encodedEmail}/role`
         );
         if (!res.ok) {
           throw new Error(`Error fetching role: ${res.statusText}`);

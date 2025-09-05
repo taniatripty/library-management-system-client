@@ -16,9 +16,7 @@ const MyProfile = () => {
       try {
         setLoading(true);
         const res = await axios.get(
-          `https://library-management-system-server-blush.vercel.app/users/${encodeURIComponent(
-            user.email
-          )}`
+          `http://localhost:3000/users/${encodeURIComponent(user.email)}`
         );
         setProfile(res.data);
       } catch (err) {

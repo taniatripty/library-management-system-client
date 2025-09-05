@@ -9,7 +9,7 @@ const Allbooks = () => {
   // Fetch all books from backend
   const fetchBooks = async () => {
     try {
-      const res = await axios.get("https://library-management-system-server-blush.vercel.app/allbooks");
+      const res = await axios.get("http://localhost:3000/allbooks");
       setBooks(res.data);
     } catch (error) {
       console.error("Error fetching books:", error);
@@ -36,7 +36,7 @@ const Allbooks = () => {
 
     if (result.isConfirmed) {
       try {
-        await axios.delete(`https://library-management-system-server-blush.vercel.app/allbooks/${bookId}`);
+        await axios.delete(`http://localhost:3000/allbooks/${bookId}`);
         setBooks(books.filter((book) => book._id !== bookId));
         Swal.fire("Deleted!", "Book has been deleted.", "success");
       } catch (error) {

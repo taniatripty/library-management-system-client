@@ -14,9 +14,7 @@ const BorrowBookCard = ({ book, onReturn }) => {
 
     if (result.isConfirmed) {
       try {
-        await axios.delete(
-          `https://library-management-system-server-blush.vercel.app/return-book/${book._id}`
-        );
+        await axios.delete(`http://localhost:3000/return-book/${book._id}`);
 
         if (onReturn) onReturn(book._id);
 

@@ -11,7 +11,7 @@ const Count = () => {
 
   useEffect(() => {
     // Replace with your actual API endpoint
-    fetch("https://library-management-system-server-blush.vercel.app/allbooks")
+    fetch("http://localhost:3000/allbooks")
       .then((res) => res.json())
       .then((data) => {
         setBooksData(data);

@@ -7,9 +7,7 @@ const AllUser = () => {
 
   const fetchUsers = async () => {
     try {
-      const res = await axios.get(
-        "https://library-management-system-server-blush.vercel.app/users"
-      );
+      const res = await axios.get("http://localhost:3000/users");
       setUsers(res.data);
     } catch (error) {
       console.error("Failed to fetch users:", error);
@@ -33,7 +31,7 @@ const AllUser = () => {
     if (result.isConfirmed) {
       try {
         const res = await axios.patch(
-          `https://library-management-system-server-blush.vercel.app/users/${userId}/role`,
+          `http://localhost:3000/users/${userId}/role`,
           {
             role: "admin",
           }

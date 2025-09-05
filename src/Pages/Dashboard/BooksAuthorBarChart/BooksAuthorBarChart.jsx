@@ -5,7 +5,7 @@ const BooksAuthorBarChart = () => {
   const [data, setData] = useState([["Author", "Books"]]);
 
   useEffect(() => {
-    fetch("https://library-management-system-server-blush.vercel.app/allbook") // Your backend API endpoint
+    fetch("http://localhost:3000/allbook") // Your backend API endpoint
       .then((res) => res.json())
       .then((res) => {
         // Extract books array from response

@@ -29,7 +29,7 @@ const TopRatingCard = ({ toprate }) => {
       <div className="card-body flex flex-col flex-grow px-5 py-4">
         <h3 className="card-title flex justify-between items-center text-lg font-semibold text-gray-900 mb-1">
           {name}
-          <span className="badge badge-secondary text-xs px-2 py-2">{author}</span>
+          <span className="badge badge-secondary text-xs px-2 py-4">{author}</span>
         </h3>
 
         <p className="text-sm text-gray-600 mb-1">

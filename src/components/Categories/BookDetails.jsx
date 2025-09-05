@@ -1,8 +1,7 @@
-// import React, { useState, useContext } from "react";
+
 import axios from "axios";
 import { useLoaderData, useParams } from "react-router";
 import Swal from "sweetalert2";
-
 import { use, useState } from "react";
 import { Authcontex } from "../../Pages/Contex/Authcontex";
 
@@ -12,7 +11,6 @@ const BookDetails = () => {
   const { id } = useParams();
   const { user, loading } = use(Authcontex);
 
-  // Show loading state while auth is loading
   if (loading) {
     return (
       <div className="flex justify-center items-center h-screen">
@@ -21,7 +19,6 @@ const BookDetails = () => {
     );
   }
 
-  // Prompt user to log in if not authenticated
   if (!user) {
     return (
       <div className="flex justify-center items-center h-screen px-4 text-center">
@@ -36,10 +33,7 @@ const BookDetails = () => {
     const borrowdata = Object.fromEntries(new FormData(form).entries());
 
     axios
-      .post(
-        "https://library-management-system-server-blush.vercel.app/borrowbooks",
-        borrowdata
-      )
+      .post("http://localhost:3000/borrowbooks", borrowdata)
       .then((res) => {
         if (res.data.insertedId) {
           form.reset();
@@ -55,7 +49,6 @@ const BookDetails = () => {
       })
       .catch((error) => {
         const message = error?.response?.data?.message;
-
         if (message === "You already borrowed this book") {
           Swal.fire({
             icon: "warning",
@@ -85,8 +78,8 @@ const BookDetails = () => {
   };
 
   return (
-    <div className="flex justify-center items-center mt-8 mb-8 px-4">
-      <div className="animated-border-card text-gray-700 bg-base-100 lg:w-96 shadow-sm rounded-xl overflow-hidden">
+    <div className="flex justify-center mt-16 mb-8 px-4">
+      <div className="animated-border-card text-gray-700 bg-base-100 max-w-md w-full shadow-sm rounded-xl overflow-hidden">
         <figure className="w-full h-80 overflow-hidden">
           <img
             src={data.photo}
@@ -97,7 +90,7 @@ const BookDetails = () => {
         <div className="animated-border-card-body p-6 space-y-3">
           <h2 className="animated-border-card-title text-2xl font-bold flex justify-between items-center">
             {data.name}
-            <div className="badge badge-secondary">{data.author}</div>
+            <div className="badge badge-secondary px-2 py-5">{data.author}</div>
           </h2>
           <p className="text-sm font-semibold">Category: {data.category}</p>
           <p>Quantity: {data.quantity}</p>
@@ -105,7 +98,7 @@ const BookDetails = () => {
           <p className="text-gray-600 italic">
             Book Content: {data.bookContent || "No preview available."}
           </p>
-          <div className="animated-border-card-actions  flex justify-end">
+          <div className="animated-border-card-actions flex justify-end">
             <button
               disabled={data.quantity === 0}
               onClick={() => setModalOpen(true)}

@@ -46,16 +46,13 @@ const Login = () => {
 
         try {
           // Send user data to backend to create or update user
-          const res = await fetch(
-            "https://library-management-system-server-blush.vercel.app/users",
-            {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify(userData),
-            }
-          );
+          const res = await fetch("http://localhost:3000/users", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(userData),
+          });
           const data = await res.json();
           console.log("User synced with DB:", data);
         } catch (error) {
@@ -77,7 +74,7 @@ const Login = () => {
   };
 
   return (
-    <div className="pt-20">
+    <div className="">
       <div className="hero text-gray-700 bg-base-200 min-h-screen">
         <div className="hero-content flex-col lg:flex-row-reverse">
           <div className="text-center lg:text-left shadow-2xl">
